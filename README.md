@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Qup Recover – recover-online.com
 
-## Getting Started
+The website for **Qup Recover**, a daily companion for recovery from substance use. It has the public pages, and the dashboard where a doctor or counsellor reads the data a patient has chosen to share.
 
-First, run the development server:
+[recover-online.com](https://recover-online.com) · [App Store](https://apps.apple.com/app/id6762452909) · [Google Play](https://play.google.com/store/apps/details?id=com.qupda.recover)
+
+It is one of three parts:
+
+| Repository | What it is |
+| --- | --- |
+| [recover_app](https://github.com/janegil-staff/recover_app) | The iPhone and Android app |
+| **recover_next** (this one) | The website and the clinician dashboard |
+| [recover_api](https://github.com/janegil-staff/recover_api) | The Node.js API both of them use |
+
+## How sharing works
+
+1. In the app, the patient taps Share and gets a six-digit code that works for ten minutes.
+2. The clinician enters the code on the front page of recover-online.com.
+3. The website checks the code with the API and opens the dashboard for that visit. The data stays in the browser tab and is gone when the tab is closed. There are no clinician accounts and nothing is stored on the website.
+
+## The dashboard
+
+- **Overview:** a calendar coloured by craving level, a wellness index with a sparkline, a year in pixels, monthly substances, medications and trends, and risk events.
+- **Graphs:** mood and cravings over time, whether cravings lead or follow mood, sober streaks and how they compare, the mix of substances, day-of-week patterns, side effects, weight, and wellbeing on a radar chart, with key findings and comparison between periods.
+- **Log:** every check-in on a timeline, with filters and detected events.
+- **Medications** and **questionnaires** (GAD-7, PHQ-9, AUDIT, DAST-10, CAGE and readiness to change) with their scores.
+- **Summary** with the advice the patient marked as relevant.
+- **PDF export** of the whole report.
+- Light and dark themes, in 11 languages.
+
+The public pages are the landing page, a download page with the store links, the privacy policy and account deletion.
+
+## Built with
+
+Next.js (App Router) · React 19 · Recharts · a PDF report built in the browser
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Setting | What it does |
+| --- | --- |
+| `API_URL` | The Recover API that checks share codes (defaults to the deployed API) |
+| `SERVER_ACTIONS_ENCRYPTION_KEY` | Keeps server actions working across deployments |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/app/page.js                   landing page and the share-code form
+src/app/api/verify-code/          checks a code with the API
+src/app/dashboard/                overview, graphs, log, medications, questionnaires, summary
+src/components/dashboard/         calendar, charts, log, PDF export
+src/app/download, privacy, delete-account
+src/translations/                 texts for the website and dashboard
+```
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© Qup DA. All rights reserved.
