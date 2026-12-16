@@ -6,7 +6,7 @@ import { useEffect } from "react";
 const IOS_URL = "https://apps.apple.com/app/id6762452909";
 const ANDROID_URL =
   "https://play.google.com/store/apps/details?id=com.qupda.recover";
-const DESKTOP_URL = "https://recover-online.com";
+const DESKTOP_URL = "https://recover.qupda.com";
 
 export default function DownloadPage() {
   useEffect(() => {

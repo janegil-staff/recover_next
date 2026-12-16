@@ -1,6 +1,6 @@
 // app/delete-account/page.js
-// Next.js App Router page for https://recover-online.com/delete-account
-// Drop this file into your recover-online.com Next.js project.
+// Next.js App Router page for https://recover.qupda.com/delete-account
+// Drop this file into your recover.qupda.com Next.js project.
 // If you use the Pages Router instead, see the alternate version in
 // the comments at the bottom of this file.
 
@@ -176,7 +176,7 @@ export default function DeleteAccountPage() {
             <br />
             Privacy policy:{" "}
             <Link href="/privacy" style={styles.link}>
-              recover-online.com/privacy
+              recover.qupda.com/privacy
             </Link>
           </p>
         </section>

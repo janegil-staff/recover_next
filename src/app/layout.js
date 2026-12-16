@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { LangProvider } from "../context/LangContext";
 import { ThemeProvider } from "../context/ThemeContext";
@@ -44,6 +45,8 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <LangProvider>{children}</LangProvider>
         </ThemeProvider>
+        {/* Visit counts for admin.qupda.com (no cookies) */}
+        <Script src="https://admin.qupda.com/t.js" strategy="afterInteractive" />
       </body>
     </html>
   );

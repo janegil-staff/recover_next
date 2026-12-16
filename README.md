@@ -1,8 +1,8 @@
-# Qup Recover – recover-online.com
+# Qup Recover – recover.qupda.com
 
 The website for **Qup Recover**, a daily companion for recovery from substance use. It has the public pages, and the dashboard where a doctor or counsellor reads the data a patient has chosen to share.
 
-[recover-online.com](https://recover-online.com) · [App Store](https://apps.apple.com/app/id6762452909) · [Google Play](https://play.google.com/store/apps/details?id=com.qupda.recover)
+[recover.qupda.com](https://recover.qupda.com) · [App Store](https://apps.apple.com/app/id6762452909) · [Google Play](https://play.google.com/store/apps/details?id=com.qupda.recover)
 
 It is one of three parts:
 
@@ -15,7 +15,7 @@ It is one of three parts:
 ## How sharing works
 
 1. In the app, the patient taps Share and gets a six-digit code that works for ten minutes.
-2. The clinician enters the code on the front page of recover-online.com.
+2. The clinician enters the code on the front page of recover.qupda.com.
 3. The website checks the code with the API and opens the dashboard for that visit. The data stays in the browser tab and is gone when the tab is closed. There are no clinician accounts and nothing is stored on the website.
 
 ## The dashboard
